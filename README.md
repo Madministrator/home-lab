@@ -69,8 +69,8 @@ To confirm the tofu plan applied successfully, you should see a single node when
 ### Step 2. Apply helm config in the K3s cluster
 ```zsh
 helm repo update --repository-config infrastructure/development/helm/helm_repository_config.yaml
-tofu -chdir="./infrastructure/development" init
-tofu -chdir="./infrastructure/development" apply --auto-approve
+tofu -chdir="./infrastructure/development/helm" init
+tofu -chdir="./infrastructure/development/helm" apply --auto-approve
 ```
 
 ### Step 3. Verify results

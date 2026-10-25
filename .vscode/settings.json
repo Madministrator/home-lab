@@ -12,6 +12,7 @@
         "terraformrc",
         "tfstate",
         "tfvars",
-        "todoroff"
+        "todoroff",
+        "yamlencode"
     ]
 }

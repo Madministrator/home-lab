@@ -42,7 +42,7 @@ locals {
 resource "multipass_instance" "k3s_server" {
     name = "k3s-server"
     cpus = 2
-    memory = "2G"
+    memory = "4G"
     disk = "10G"
     image = "jammy" # Ubuntu 22.04 LTS (TODO: how to declare latest?)
 

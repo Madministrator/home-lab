@@ -102,3 +102,52 @@ resource "kubernetes_cluster_role_binding_v1" "headlamp_login_binding" {
     name      = "cluster-admin"
   }
 }
+
+# Use a helm chart to deploy a kube-prometheus-grafana stack to its own dedicated namespace
+resource "helm_release" "monitoring-stack" {
+  name      = "kube-prometheus-grafana"
+  namespace = "monitoring"
+  chart     = "prometheus-community/kube-prometheus-stack"
+  version   = "92.13.1"
+
+  create_namespace = true
+  wait             = true
+
+  values = [yamlencode({
+    alertmanager = {
+      enabled = false
+    }
+    kubeControllerManager = {
+      jobNameOverride = "k3s-server"
+    }
+    kubeScheduler = {
+      jobNameOverride = "k3s-server"
+    }
+    kubeProxy = {
+      jobNameOverride = "k3s-server"
+    }
+    kubeEtcd = {
+      enabled = false
+    }
+    prometheus = {
+      prometheusSpec = {
+        retention     = "1d"
+        retentionSize = "512MiB"
+        storageSpec = {
+          volumeClaimTemplate = {
+            spec = {
+              storageClassName = "local-path"
+              accessModes      = ["ReadWriteOnce"]
+              resources = {
+                requests = {
+                  storage = "1Gi"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  })]
+
+}
