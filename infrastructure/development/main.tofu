@@ -43,7 +43,7 @@ resource "multipass_instance" "k3s_server" {
     name = "k3s-server"
     cpus = 2
     memory = "4G"
-    disk = "10G"
+    disk = "16G"
     image = "jammy" # Ubuntu 22.04 LTS (TODO: how to declare latest?)
 
     cloud_init = local.k3s_cloud_init

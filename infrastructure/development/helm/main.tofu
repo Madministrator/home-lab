@@ -173,5 +173,37 @@ resource "helm_release" "monitoring-stack" {
       }
     }
   })]
+}
 
+# Create a Jellyfin server
+resource "helm_release" "jellyfin" {
+  name      = "jellyfin"
+  namespace = "default"
+  chart     = "jellyfin/jellyfin"
+
+  create_namespace = false
+  wait             = true
+  atomic           = true
+
+  values = [yamlencode({
+    persistence = {
+      config = {
+        size = "3Gi"
+      }
+      media = {
+        size = "5Gi"
+      }
+    }
+    ingress = {
+      enabled   = true
+      className = "traefik"
+      hosts = [{
+        host = ""
+        paths = [{
+          path     = "/jellyfin"
+          pathType = "Prefix"
+        }]
+      }]
+    }
+  })]
 }
