@@ -74,9 +74,15 @@ tofu -chdir="./infrastructure/development/helm" apply --auto-approve
 ```
 
 ### Step 3. Verify results
-Once the helm infrastructure is in place, you should be able to reach a [headlamp](https://headlamp.dev/) application on `http://<VM IP>/headlamp/`
-To get a token headlamp can use to manage the K3s cluster, run `multipass k3s-kubectl -- create token headlamp-login -n kube-system | pbcopy` and 
-paste the token into the web UI.
+#### Headlamp
+Once the helm infrastructure is in place, you should be able to reach a [headlamp](https://headlamp.dev/) application at `http://<VM IP>/headlamp/`.
+
+To get a token headlamp can use to manage the K3s cluster, run `multipass k3s-kubectl -- create token headlamp-login -n kube-system | pbcopy` and paste the token into the web UI.
+
+#### Grafana & Prometheus
+If headlamp is reachable, Grafana should be available at `http://<VM IP>/grafana/`. Use kubectl to access the default credentials in the `kube-prometheus-grafana` secret.
+
+The prometheus UI is available (only when using the development VM) at `http://<VM IP>/prometheus/` requiring no credentials. It's useful for verifying target health when scaffolding new deployments, but is not suitable for production environments.
 
 ### Tear down development
 Because everything is built on the VM, asking tofu to delete the VM will automatically clean up all subsequent stages.

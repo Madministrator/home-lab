@@ -103,7 +103,8 @@ resource "kubernetes_cluster_role_binding_v1" "headlamp_login_binding" {
   }
 }
 
-# Use a helm chart to deploy a kube-prometheus-grafana stack to its own dedicated namespace
+# Use a helm chart to deploy a kube-prometheus-grafana stack to its own dedicated namespace.
+# Prometheus and Grafana are exposed at /prometheus/ and /grafana/ respectively.
 resource "helm_release" "monitoring-stack" {
   name      = "kube-prometheus-grafana"
   namespace = "monitoring"
@@ -130,7 +131,15 @@ resource "helm_release" "monitoring-stack" {
       enabled = false
     }
     prometheus = {
+      ingress = {
+        enabled          = true
+        ingressClassName = "traefik"
+        paths            = ["/prometheus"]
+        pathType         = "Prefix"
+      }
       prometheusSpec = {
+        externalUrl   = "/prometheus"
+        routePrefix   = "/prometheus"
         retention     = "1d"
         retentionSize = "512MiB"
         storageSpec = {
@@ -146,6 +155,21 @@ resource "helm_release" "monitoring-stack" {
             }
           }
         }
+      }
+    }
+    grafana = {
+      "grafana.ini" = {
+        server = {
+          root_url            = "%(protocol)s://%(domain)s/grafana/"
+          serve_from_sub_path = true
+        }
+      }
+      ingress = {
+        enabled          = true
+        ingressClassName = "traefik"
+        hosts            = [""]
+        path             = "/grafana"
+        pathType         = "Prefix"
       }
     }
   })]
