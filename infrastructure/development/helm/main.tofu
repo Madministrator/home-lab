@@ -176,6 +176,17 @@ resource "helm_release" "monitoring-stack" {
 }
 
 # Create a Jellyfin server
+resource "kubernetes_config_map_v1" "jellyfin_network_seed" {
+  metadata {
+    name      = "jellyfin-network-seed"
+    namespace = "default"
+  }
+
+  data = {
+    "network.xml" = file("${path.module}/config-files/jellyfin-network.xml")
+  }
+}
+
 resource "helm_release" "jellyfin" {
   name      = "jellyfin"
   namespace = "default"
@@ -194,6 +205,31 @@ resource "helm_release" "jellyfin" {
         size = "5Gi"
       }
     }
+    extraInitContainers = [{
+      name    = "seed-network-config"
+      image   = "busybox:1.36.1" # https://hub.docker.com/_/busybox
+      command = ["/bin/sh", "-ec"]
+      args = [
+        "mkdir -p /config/config; if [ ! -e /config/config/network.xml ]; then cp /seed/network.xml /config/config/network.xml; fi"
+      ]
+      volumeMounts = [
+        {
+          name      = "config"
+          mountPath = "/config"
+        },
+        {
+          name      = "network-seed"
+          mountPath = "/seed"
+          readOnly  = true
+        }
+      ]
+    }]
+    volumes = [{
+      name = "network-seed"
+      configMap = {
+        name = kubernetes_config_map_v1.jellyfin_network_seed.metadata[0].name
+      }
+    }]
     ingress = {
       enabled   = true
       className = "traefik"
