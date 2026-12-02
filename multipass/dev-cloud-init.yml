@@ -1,0 +1,11 @@
+#cloud-config
+users:
+  - default
+  - name: ubuntu
+    ssh_authorized_keys:
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINg0LnaBE2tDXOH8SrT1T86O8uy1FlrMjRdNYExAmRjb home-lab-dev
+
+package_update: true
+packages:
+  - openssh-server
+  - python3

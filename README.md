@@ -30,8 +30,9 @@ There are two rules for this project:
 
 # Getting Started
 
-## Prerequisites
-- Install `ansible-core` following the [ansible installation documentation](https://docs.ansible.com/projects/ansible/latest/installation_guide/intro_installation.html)
+## Prerequisite tools
+- Install [Ansible]((https://docs.ansible.com/projects/ansible/latest/installation_guide/intro_installation.html))
+- Install [Multipass](https://canonical.com/multipass/install)
 
 ## Repo structure
 ```
@@ -58,6 +59,8 @@ ansible/
     └── compose_stacks/
         └── tasks/
             └── main.yml    # Deploys or updates the Compose stacks on the target host.
+multipass/
+└── dev-cloud-init.yml      # Contains development VM first time setup config.
 stacks/
 ├── jellyfin/
 │   ├── compose.yaml        # Defines the common Jellyfin services and configuration.
@@ -67,7 +70,32 @@ stacks/
 ```
 
 ## Local development
-TODO: establish and document local development best practices.
+### First time setup
+In order for Ansible to setup the VM, it needs to be able to SSH into the VM, which means the server needs to be started with an appropriate SSH key. For this development setup, we will create a dedicated SSH key just for this purpose.
+
+1. Create the SSH key pair
+```bash
+ssh-keygen -t ed25519 -f ~/.ssh/home-lab-dev -C home-lab-dev
+```
+
+2. Copy the public key
+```bash
+cat ~/.ssh/home-lab-dev.pub | pbcopy
+```
+
+3. In `multipass/dev-cloud-init.yml` paste the key under the `ssh_authorized_keys` array.
+
+4. Create the home-lab-dev VM with multipass
+```bash
+multipass launch --name home-lab-dev --cpus 2 --memory 4G --disk 16G --cloud-init ./multipass/dev-cloud-init.yml
+```
+
+5. Use `multipass info home-lab-dev` to get the VM's IP address and put it into the development `hosts.yml` under `development.hosts.home-lab-dev.ansible_host`
+
+6. Confirm ansible can reach the VM
+```bash
+ansible -i ansible/inventories/development/hosts.yml development -m ping --private-key ~/.ssh/home-lab-dev
+```
 
 ## Deploying to an Ubuntu server
 TODO: establish deployment guidelines. Will likely use an ansible command. 
