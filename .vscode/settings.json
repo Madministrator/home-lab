@@ -1,18 +1,8 @@
 {
     "cSpell.words": [
-        "abspath",
-        "chdir",
-        "cpus",
-        "fileexists",
+        "Beszel",
         "Immich",
         "Jellyfin",
-        "kubeconfig",
-        "Navidrome",
-        "runcmd",
-        "terraformrc",
-        "tfstate",
-        "tfvars",
-        "todoroff",
-        "yamlencode"
+        "Navidrome"
     ]
 }
