@@ -30,36 +30,40 @@ There are two rules for this project:
 
 # Getting Started
 
+## Prerequisites
+- Install `ansible-core` following the [ansible installation documentation](https://docs.ansible.com/projects/ansible/latest/installation_guide/intro_installation.html)
+
 ## Repo structure
 ```
 ansible/
-├── ansible.cfg
+├── ansible.cfg             # Project-wide defaults for Ansible commands.
 ├── inventories/
 │   ├── development/
-│   │   ├── hosts.yml
+│   │   ├── hosts.yml       # Identifies the Multipass VM as the development target.
 │   │   └── group_vars/
-│   │       └── all.yml
+│   │       └── all.yml     # Defines settings for the VM host.
 │   └── production/
-│       ├── hosts.yml
+│       ├── hosts.yml       # Identifies the home-lab server as the production target.
 │       └── group_vars/
-│           └── all.yml
+│           └── all.yml     # Defines settings for the home-lab host.
 ├── playbooks/
-│   └── site.yml
+│   └── site.yml            # Runs each of the roles against the selected dev/prod environment
 └── roles/
     ├── host_base/
     │   └── tasks/
-    │       └── main.yml
+    │       └── main.yml    # Configures basic operating-system settings and packages.
     ├── docker_engine/
     │   └── tasks/
-    │       └── main.yml
+    │       └── main.yml    # Installs and configures Docker on the target host.
     └── compose_stacks/
         └── tasks/
-            └── main.yml
+            └── main.yml    # Deploys or updates the Compose stacks on the target host.
 stacks/
 ├── jellyfin/
-│   └── compose.yaml
+│   ├── compose.yaml        # Defines the common Jellyfin services and configuration.
+│   └── compose.dev.yaml    # Adds Jellyfin-specific settings needed only in development.
 └── monitoring/
-    └── compose.yaml
+    └── compose.yaml        # Defines Beszel and its configuration
 ```
 
 ## Local development
