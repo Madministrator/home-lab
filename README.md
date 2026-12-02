@@ -29,8 +29,41 @@ There are two rules for this project:
 [Multipass](https://canonical.com/multipass) is Canonical's lightweight VM manager for Linux, Windows, and macOS. It spins up Ubuntu instances in seconds, and I setup my home server with Ubuntu Server. So using multipass will allow me to test the server configuration on my local machine before pushing changes to my actual server. Multipass is only for local development, it won't be running on the server itself.
 
 # Getting Started
+
+## Repo structure
+```
+ansible/
+├── ansible.cfg
+├── inventories/
+│   ├── development/
+│   │   ├── hosts.yml
+│   │   └── group_vars/
+│   │       └── all.yml
+│   └── production/
+│       ├── hosts.yml
+│       └── group_vars/
+│           └── all.yml
+├── playbooks/
+│   └── site.yml
+└── roles/
+    ├── host_base/
+    │   └── tasks/
+    │       └── main.yml
+    ├── docker_engine/
+    │   └── tasks/
+    │       └── main.yml
+    └── compose_stacks/
+        └── tasks/
+            └── main.yml
+stacks/
+├── jellyfin/
+│   └── compose.yaml
+└── monitoring/
+    └── compose.yaml
+```
+
 ## Local development
 TODO: establish and document local development best practices.
 
 ## Deploying to an Ubuntu server
-TODO: establish deployment guidelines.
+TODO: establish deployment guidelines. Will likely use an ansible command. 
