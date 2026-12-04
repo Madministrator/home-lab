@@ -30,10 +30,6 @@ There are two rules for this project:
 
 # Getting Started
 
-## Prerequisite tools
-- Install [Ansible]((https://docs.ansible.com/projects/ansible/latest/installation_guide/intro_installation.html))
-- Install [Multipass](https://canonical.com/multipass/install)
-
 ## Repo structure
 ```
 ansible/
@@ -60,7 +56,9 @@ ansible/
         └── tasks/
             └── main.yml    # Deploys or updates the Compose stacks on the target host.
 multipass/
-└── dev-cloud-init.yml      # Contains development VM first time setup config.
+├── dev-cloud-init.yml      # Contains development VM first time setup config.
+├── dev-up.py               # Creates or starts the VM and checks Ansible connectivity.
+└── dev-down.py             # Stops the VM without deleting it.
 stacks/
 ├── jellyfin/
 │   ├── compose.yaml        # Defines the common Jellyfin services and configuration.
@@ -69,9 +67,19 @@ stacks/
     └── compose.yaml        # Defines Beszel and its configuration
 ```
 
+## Prerequisite tools
+- Install [Ansible]((https://docs.ansible.com/projects/ansible/latest/installation_guide/intro_installation.html))
+- Install [Multipass](https://canonical.com/multipass/install)
+- Have Python 3.15.2 or later installed
+
+I recommend setting up a Python virtual environment and installing the required python modules
+```bash
+pip install -r requirements.txt
+```
+
 ## Local development
 ### First time setup
-In order for Ansible to setup the VM, it needs to be able to SSH into the VM, which means the server needs to be started with an appropriate SSH key. For this development setup, we will create a dedicated SSH key just for this purpose.
+In order for Ansible to setup the VM, it needs to be able to SSH into the VM, which means the server needs to be started with an appropriate SSH key. For this development setup, we will create a dedicated SSH key just for this purpose and not reuse SSH keys.
 
 1. Create the SSH key pair
 ```bash
@@ -85,16 +93,14 @@ cat ~/.ssh/home-lab-dev.pub | pbcopy
 
 3. In `multipass/dev-cloud-init.yml` paste the key under the `ssh_authorized_keys` array.
 
-4. Create the home-lab-dev VM with multipass
+4. Create or start the VM and check that Ansible can connect
 ```bash
-multipass launch --name home-lab-dev --cpus 2 --memory 4G --disk 16G --cloud-init ./multipass/dev-cloud-init.yml
+python ./multipass/dev-up.py
 ```
 
-5. Use `multipass info home-lab-dev` to get the VM's IP address and put it into the development `hosts.yml` under `development.hosts.home-lab-dev.ansible_host`
-
-6. Confirm ansible can reach the VM
+5. Stop the VM when you are done. Its disk and configuration are preserved.
 ```bash
-ansible -i ansible/inventories/development/hosts.yml development -m ping --private-key ~/.ssh/home-lab-dev
+multipass stop home-lab-dev
 ```
 
 ## Deploying to an Ubuntu server
