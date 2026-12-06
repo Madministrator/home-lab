@@ -22,7 +22,7 @@ REPO_ROOT = Path(__file__).parent.parent
 SSH_KEY = Path.joinpath(Path.home(), ".ssh/home-lab-dev")
 CLOUD_INIT = Path.joinpath(REPO_ROOT, "multipass/dev-cloud-init.yml")
 ANSIBLE_DIR = Path.joinpath(REPO_ROOT, "ansible")
-DEV_INVENTORY = Path.joinpath(REPO_ROOT, "ansible/inventories/development/hosts.yml")
+INVENTORY = Path.joinpath(REPO_ROOT, "ansible/inventory/hosts.yml")
 
 # Check prerequisite CLI tools are installed
 for prerequisite in ["multipass", "ansible"]:
@@ -107,12 +107,12 @@ if vm_ip == None:
     sys.exit()
 
 # Ensure that the development inventory file has the correct IP
-with open(DEV_INVENTORY, mode="r", encoding="UTF-8") as inventory_file:
+with open(INVENTORY, mode="r", encoding="UTF-8") as inventory_file:
     inventory = yaml.safe_load(inventory_file)
 
 inventory["development"]["hosts"][VM_NAME]["ansible_host"] = vm_ip
 
-with open(DEV_INVENTORY, mode="w", encoding="UTF-8") as inventory_file:
+with open(INVENTORY, mode="w", encoding="UTF-8") as inventory_file:
     yaml.safe_dump(inventory, inventory_file, sort_keys=False)
 
 # Ping VM with ansible to check that it can run correctly.
@@ -124,7 +124,7 @@ subprocess.run(
     [
         "ansible",
         "-i",
-        str(DEV_INVENTORY),
+        str(INVENTORY),
         "development",
         "-m",
         "ping",

@@ -78,8 +78,8 @@ pip install -r requirements.txt
 ```
 
 ## Local development
-### First time setup
-In order for Ansible to setup the VM, it needs to be able to SSH into the VM, which means the server needs to be started with an appropriate SSH key. For this development setup, we will create a dedicated SSH key just for this purpose and not reuse SSH keys.
+### Development VM setup
+In order for Ansible to configure the VM, it needs to be able to SSH into the VM, which means the server needs to be started with an appropriate SSH key. For this development setup, we will create a dedicated SSH key just for this purpose and not reuse SSH keys.
 
 1. Create the SSH key pair
 ```bash
@@ -101,6 +101,22 @@ python ./multipass/dev-up.py
 5. Stop the VM when you are done. Its disk and configuration are preserved.
 ```bash
 multipass stop home-lab-dev
+```
+
+After the initial setup, only steps 4 & 5 need to be repeated to start and stop the dev VM.
+
+### Using ansible-lint
+To keep the ansible roles, tasks, and playbooks clean, use `ansible-lint` on the ansible folder.
+```bash
+ansible-lint ansible
+```
+
+### Running the Ansible playbooks
+See the [playbook diagrams](./ansible/playbooks/playbook-diagrams.md) for a design doc explaining what the playbooks do.
+
+Run the following command to run the playbook against the home-lab-dev VM:
+```bash
+ansible-playbook -i ./ansible/inventory/hosts.yml ./ansible/playbook/dev-playbook.yaml
 ```
 
 ## Deploying to an Ubuntu server
