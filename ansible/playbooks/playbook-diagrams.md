@@ -15,6 +15,7 @@ flowchart TD
 
     subgraph configure_server_phase[Manage Server Configuration]
         AddUsers["Add non-admin user with limited permissions"]
+        GeneralConfig["Update general configuration"]
     end
 
     subgraph config_tooling_phase[Configure Tooling]
@@ -33,7 +34,8 @@ AddUsers --> ConfigureSamba
 InstallSamba --> ConfigureSamba
 ```
 
-# Steps details
+# Roles details
+Each step in the diagram will function as a separate ansible role.
 
 ## Install Samba
 - Install [Samba](https://www.samba.org/samba/) on the Ubuntu server

@@ -1,8 +1,9 @@
-- name: Hello World playbook
+---
+- name: Setup home-lab-dev
   hosts: home-lab-dev
   tasks:
-    - name: Ping my hosts
+    - name: Ping hosts (connectivity check)
       ansible.builtin.ping:
-    - name: Print message
-      ansible.builtin.debug:
-        msg: Hello world
+  roles:
+    - role: add_users
+    - role: server_config

@@ -114,9 +114,17 @@ ansible-lint ansible
 ### Running the Ansible playbooks
 See the [playbook diagrams](./ansible/playbooks/playbook-diagrams.md) for a design doc explaining what the playbooks do.
 
+#### First time setup
+Run the following to ensure ansible has the required collections and roles to run the playbooks
+
+```bash
+ansible-galaxy collection install -r requirements.yml 
+```
+
+#### Development VM playbook
 Run the following command to run the playbook against the home-lab-dev VM:
 ```bash
-ansible-playbook -i ./ansible/inventory/hosts.yml ./ansible/playbook/dev-playbook.yaml
+ansible-playbook -i ./ansible/inventory/hosts.yml ./ansible/playbooks/dev-playbook.yml
 ```
 
 ## Deploying to an Ubuntu server

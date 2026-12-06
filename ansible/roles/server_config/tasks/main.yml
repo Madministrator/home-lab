@@ -1,0 +1,27 @@
+---
+- name: Set login banner (message of the day)
+  ansible.builtin.copy:
+    src: motd.txt
+    dest: /etc/motd
+    mode: "0644"
+
+- name: Update apt-cache
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 3600
+  register: server_config_apt_cache_result
+  until: server_config_apt_cache_result is succeeded
+
+- name: Upgrade all packages
+  ansible.builtin.apt:
+    upgrade: true
+    state: present
+  when: server_config_keep_packages_updated
+
+- name: "Set hostname to {{ server_config_hostname }}"
+  ansible.builtin.hostname:
+    name: "{{ server_config_hostname }}"
+
+- name: "Set timezone to {{ server_config_timezone }}"
+  community.general.timezone:
+    name: "{{ server_config_timezone }}"

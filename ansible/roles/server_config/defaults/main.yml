@@ -1,0 +1,10 @@
+---
+# Sets the hostname of your Ansible NAS
+server_config_hostname: home-lab
+
+# Update all apt packages when playbook is run
+server_config_keep_packages_updated: false
+
+# Sets the timezone for the server
+# You can find a list here https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+server_config_timezone: America/Chicago

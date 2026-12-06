@@ -4,6 +4,7 @@
         "cpus",
         "Immich",
         "Jellyfin",
-        "Navidrome"
+        "Navidrome",
+        "nologin"
     ]
 }

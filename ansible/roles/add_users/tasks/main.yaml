@@ -1,0 +1,15 @@
+---
+- name: Create ansible-home-lab group
+  ansible.builtin.group:
+    name: ansible-home-lab
+    state: present
+
+- name: Create ansible-home-lab user
+  ansible.builtin.user:
+    name: ansible-home-lab
+    state: present
+    system: true
+    update_password: on_create
+    create_home: false
+    group: ansible-home-lab
+    shell: /usr/sbin/nologin
