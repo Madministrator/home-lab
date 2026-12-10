@@ -7,6 +7,7 @@
     mode: "0644"
 
 - name: Update apt-cache
+  become: true
   ansible.builtin.apt:
     update_cache: true
     cache_valid_time: 3600
@@ -14,11 +15,13 @@
   until: server_config_apt_cache_result is succeeded
 
 - name: Upgrade all packages
+  become: true
   ansible.builtin.apt:
     upgrade: true
     state: present
   when: server_config_keep_packages_updated
 
 - name: "Set timezone to {{ server_config_timezone }}"
+  become: true
   community.general.timezone:
     name: "{{ server_config_timezone }}"

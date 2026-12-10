@@ -103,6 +103,12 @@ python ./multipass/dev-up.py
 multipass stop home-lab-dev
 ```
 
+Or, if you're aiming to test the entire dev playbook end-to-end:
+
+```bash
+multipass delete home-lab-dev && multipass purge
+```
+
 After the initial setup, only steps 4 & 5 need to be repeated to start and stop the dev VM.
 
 ### Using ansible-lint
@@ -118,13 +124,13 @@ See the [playbook diagrams](./ansible/playbooks/playbook-diagrams.md) for a desi
 Run the following to ensure ansible has the required collections and roles to run the playbooks
 
 ```bash
-ansible-galaxy collection install -r requirements.yml 
+ansible-galaxy role install -r requirements.yml
 ```
 
 #### Development VM playbook
 Run the following command to run the playbook against the home-lab-dev VM:
 ```bash
-ansible-playbook -i ./ansible/inventory/hosts.yml ./ansible/playbooks/dev-playbook.yml
+ansible-playbook -i ./ansible/hosts.yml ./ansible/dev-playbook.yml
 ```
 
 ## Deploying to an Ubuntu server

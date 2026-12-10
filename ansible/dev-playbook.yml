@@ -2,5 +2,8 @@
 - name: Setup home-lab-dev
   hosts: home-lab-dev
   roles:
+    # Base setup
     - role: add_users
     - role: server_config
+    - role: geerlingguy.docker
+      become: true
