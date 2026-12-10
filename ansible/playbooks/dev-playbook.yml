@@ -1,9 +1,6 @@
 ---
 - name: Setup home-lab-dev
   hosts: home-lab-dev
-  tasks:
-    - name: Ping hosts (connectivity check)
-      ansible.builtin.ping:
   roles:
     - role: add_users
     - role: server_config

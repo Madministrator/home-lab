@@ -1,5 +1,6 @@
 ---
 - name: Set login banner (message of the day)
+  become: true
   ansible.builtin.copy:
     src: motd.txt
     dest: /etc/motd
@@ -17,10 +18,6 @@
     upgrade: true
     state: present
   when: server_config_keep_packages_updated
-
-- name: "Set hostname to {{ server_config_hostname }}"
-  ansible.builtin.hostname:
-    name: "{{ server_config_hostname }}"
 
 - name: "Set timezone to {{ server_config_timezone }}"
   community.general.timezone:

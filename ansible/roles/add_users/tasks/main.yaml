@@ -1,10 +1,12 @@
 ---
 - name: Create ansible-home-lab group
+  become: true
   ansible.builtin.group:
     name: ansible-home-lab
     state: present
 
 - name: Create ansible-home-lab user
+  become: true
   ansible.builtin.user:
     name: ansible-home-lab
     state: present

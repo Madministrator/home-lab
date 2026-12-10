@@ -21,7 +21,6 @@ VM_DISK = "16G"
 REPO_ROOT = Path(__file__).parent.parent
 SSH_KEY = Path.joinpath(Path.home(), ".ssh/home-lab-dev")
 CLOUD_INIT = Path.joinpath(REPO_ROOT, "multipass/dev-cloud-init.yml")
-ANSIBLE_DIR = Path.joinpath(REPO_ROOT, "ansible")
 INVENTORY = Path.joinpath(REPO_ROOT, "ansible/inventory/hosts.yml")
 
 # Check prerequisite CLI tools are installed
@@ -133,5 +132,5 @@ subprocess.run(
         "-e",
         f"ansible_host={vm_ip}",
     ],
-    cwd=ANSIBLE_DIR,
+    cwd=REPO_ROOT,
 )

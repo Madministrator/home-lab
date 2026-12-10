@@ -1,7 +1,4 @@
 ---
-# Sets the hostname of your Ansible NAS
-server_config_hostname: home-lab
-
 # Update all apt packages when playbook is run
 server_config_keep_packages_updated: false
 
