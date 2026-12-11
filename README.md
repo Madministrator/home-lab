@@ -111,6 +111,13 @@ multipass delete home-lab-dev && multipass purge
 
 After the initial setup, only steps 4 & 5 need to be repeated to start and stop the dev VM.
 
+### Running Molecule role tests
+With the project's Python environment active and Docker running, run this from the repository root:
+```bash
+python ./scripts/run-molecule-tests.py
+```
+The runner discovers roles under `ansible/roles` that contain Molecule scenarios and runs all scenarios for each role in sequence.
+
 ### Using ansible-lint
 To keep the ansible roles, tasks, and playbooks clean, use `ansible-lint` on the ansible folder.
 ```bash

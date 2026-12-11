@@ -1,0 +1,26 @@
+---
+- name: Verify
+  hosts: instance
+  gather_facts: false
+  tasks:
+    - name: Read the configured message of the day
+      ansible.builtin.slurp:
+        src: /etc/motd
+      register: server_config_motd
+
+    - name: Read the configured timezone
+      ansible.builtin.slurp:
+        src: /etc/timezone
+      register: server_config_timezone
+
+    - name: Check the message of the day file mode
+      ansible.builtin.stat:
+        path: /etc/motd
+      register: server_config_motd_stat
+
+    - name: Check the configured message of the day and timezone
+      ansible.builtin.assert:
+        that:
+          - server_config_motd.content | b64decode == lookup('file', playbook_dir ~ '/../../files/motd.txt', rstrip=false)
+          - server_config_motd_stat.stat.mode == '0644'
+          - server_config_timezone.content | b64decode | trim == 'America/Chicago'

@@ -20,7 +20,7 @@ VM_DISK = "16G"
 # Path constants
 REPO_ROOT = Path(__file__).parent.parent
 SSH_KEY = Path.joinpath(Path.home(), ".ssh/home-lab-dev")
-CLOUD_INIT = Path.joinpath(REPO_ROOT, "multipass/dev-cloud-init.yml")
+CLOUD_INIT = Path.joinpath(REPO_ROOT, "scripts/dev-cloud-init.yml")
 INVENTORY = Path.joinpath(REPO_ROOT, "ansible/hosts.yml")
 
 # Check prerequisite CLI tools are installed

@@ -1,0 +1,50 @@
+---
+- name: Verify
+  hosts: instance
+  gather_facts: false
+  tasks:
+    # getent fields: passwd=name/password/uid/gid/gecos/home/shell; group=name/password/gid/members.
+    - name: Read configured accounts
+      ansible.builtin.getent:
+        database: passwd
+
+    - name: Read configured groups
+      ansible.builtin.getent:
+        database: group
+
+    - name: Check ansible-home-lab has no home directory
+      ansible.builtin.stat:
+        path: "{{ ansible_facts.getent_passwd['ansible-home-lab'][5] }}"
+      register: ansible_home_lab_home
+
+    - name: Check samba-access has no home directory
+      ansible.builtin.stat:
+        path: "{{ ansible_facts.getent_passwd['samba-access'][5] }}"
+      register: add_users_samba_access_home
+
+    - name: Read samba-access password status
+      become: true
+      ansible.builtin.command:
+        argv:
+          - passwd
+          - --status
+          - samba-access
+      changed_when: false
+      register: add_users_samba_access_password
+
+    - name: Assert ansible-home-lab is a system service account
+      ansible.builtin.assert:
+        that:
+          - ansible_facts.getent_passwd['ansible-home-lab'][2] | int < 1000
+          - ansible_facts.getent_passwd['ansible-home-lab'][3] == ansible_facts.getent_group['ansible-home-lab'][2]
+          - ansible_facts.getent_passwd['ansible-home-lab'][6] == '/usr/sbin/nologin'
+          - not ansible_home_lab_home.stat.exists
+
+    - name: Assert samba-access is a locked system account
+      ansible.builtin.assert:
+        that:
+          - ansible_facts.getent_passwd['samba-access'][2] | int < 1000
+          - ansible_facts.getent_passwd['samba-access'][3] == ansible_facts.getent_group['samba-users'][2]
+          - ansible_facts.getent_passwd['samba-access'][6] == '/usr/sbin/nologin'
+          - add_users_samba_access_password.stdout.split()[1] == 'L'
+          - not samba_access_home.stat.exists
