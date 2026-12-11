@@ -10,7 +10,21 @@
     - role: vladgh.samba.server
       become: true
       vars:
-        # TODO: figure out users with samba, that's a whole deal, and I need to be able to setup multiple users
         samba_users:
-          - name: "samba-access"
-            password: "testingPassword"
+          - name: "{{ add_users_samba_user }}"
+            password: "{{ add_users_samba_password }}"
+        samba_shares:
+          - name: dev-share
+            comment: Development file share
+            valid_users: "{{ add_users_samba_user }}"
+            write_list: "{{ add_users_samba_user }}"
+            group: "{{ add_users_samba_group }}"
+            # 0770 = owner+group can read, write, & enter, others have no access.
+            directory_mode: "0770"
+            force_directory_mode: "0770"
+            # 0660 = owner+group can read & write, others have no access.
+            create_mode: "0660"
+            force_create_mode: "0660"
+            read_only: false
+            # LAN access not allowed, authentication required
+            guest_ok: false

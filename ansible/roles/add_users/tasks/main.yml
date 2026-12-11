@@ -16,10 +16,10 @@
     group: ansible-home-lab
     shell: /usr/sbin/nologin
 
-- name: Create samba-users group
+- name: Create group {{ add_users_samba_group }}
   become: true
   ansible.builtin.group:
-    name: samba-users
+    name: "{{ add_users_samba_group }}"
     state: present
 
 # Creating a user which will have only permissions to CRUD files in the samba share
@@ -27,10 +27,10 @@
   become: true
   ansible.builtin.user:
     name: "{{ add_users_samba_user }}"
-    password: "{{ add_users_samba_password }}"
     state: present
     system: true
-    update_password: on_create
+    # The user cannot log into Ubuntu using this password. Via SSH for example.
+    password_lock: true
     create_home: false
     group: samba-users
     shell: /usr/sbin/nologin
