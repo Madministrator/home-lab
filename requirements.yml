@@ -1,6 +1,7 @@
 ---
 collections:
   - name: community.general
+  - name: vladgh.samba
 
 roles:
   - name: geerlingguy.docker

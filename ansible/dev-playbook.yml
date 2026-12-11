@@ -7,3 +7,10 @@
     - role: server_config
     - role: geerlingguy.docker
       become: true
+    - role: vladgh.samba.server
+      become: true
+      vars:
+        # TODO: figure out users with samba, that's a whole deal, and I need to be able to setup multiple users
+        samba_users:
+          - name: "samba-access"
+            password: "testingPassword"

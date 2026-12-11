@@ -1,0 +1,6 @@
+---
+add_users_samba_user: "samba-access"
+# TODO: current implementation sufficient for devVM. Given this is a public repo
+# intended for demonstration as part of my portfolio, a more secure method of
+# managing the passwords should be applied. Probably ansible-vault?
+add_users_samba_password: "testingPassword"

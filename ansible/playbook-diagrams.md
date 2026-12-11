@@ -9,7 +9,7 @@ flowchart TD
     pingServer["Ping (Check Connectivity)"]
     subgraph install_phase[Install Tooling]
         InstallSamba[Install Samba]
-        InstallCompose[Install Docker Compose]
+        InstallCompose[Install Docker]
         InstallCockpit[Install Cockpit]
     end
 
@@ -22,7 +22,7 @@ flowchart TD
         ConfigureSamba[Configure Samba]
     end
 
-    subgraph compose_phase[Compose Applications]
+    subgraph compose_phase[Stand up Applications]
         composeJellyfin[Stand up Jellyfin]
         composeNavidrome[Stand up Navidrome]
     end
@@ -40,8 +40,8 @@ Each step in the diagram will function as a separate ansible role.
 ## Install Samba
 - Install [Samba](https://www.samba.org/samba/) on the Ubuntu server
 
-## Install Docker Compose
-- [Install Docker Compose on the machine so we can stand up other applications](https://docs.docker.com/compose/)
+## Install Docker
+- [Install Docker on the machine so we can stand up other applications](https://docs.docker.com/compose/)
 
 ## Install Cockpit
 - [Cockpit install instructions for Ubuntu Server](https://cockpit-project.org/running.html#ubuntu).

@@ -1,0 +1,36 @@
+---
+- name: Create ansible-home-lab group
+  become: true
+  ansible.builtin.group:
+    name: ansible-home-lab
+    state: present
+
+- name: Create ansible-home-lab user
+  become: true
+  ansible.builtin.user:
+    name: ansible-home-lab
+    state: present
+    system: true
+    update_password: on_create
+    create_home: false
+    group: ansible-home-lab
+    shell: /usr/sbin/nologin
+
+- name: Create samba-users group
+  become: true
+  ansible.builtin.group:
+    name: samba-users
+    state: present
+
+# Creating a user which will have only permissions to CRUD files in the samba share
+- name: Create user {{ add_users_samba_user }}
+  become: true
+  ansible.builtin.user:
+    name: "{{ add_users_samba_user }}"
+    password: "{{ add_users_samba_password }}"
+    state: present
+    system: true
+    update_password: on_create
+    create_home: false
+    group: samba-users
+    shell: /usr/sbin/nologin
