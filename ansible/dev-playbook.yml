@@ -28,3 +28,5 @@
             read_only: false
             # LAN access not allowed, authentication required
             guest_ok: false
+    # Applications
+    # - role: jellyfin

@@ -1,0 +1,33 @@
+---
+# Role kill switch
+jellyfin_enabled: true
+
+# File directories (see samba config)
+jellyfin_config_directory: "{{ docker_home }}/jellyfin/config"
+jellyfin_movies_directory: "{{ movies_root }}"
+jellyfin_music_directory: "{{ music_root }}"
+jellyfin_tv_directory: "{{ tv_root }}"
+
+# permissions
+jellyfin_movies_permissions: "rw"
+jellyfin_music_permissions: "rw"
+jellyfin_tv_permissions: "rw"
+
+# uid / gid
+jellyfin_user_id: "0"
+jellyfin_group_id: "0"
+
+# network
+# https://jellyfin.org/docs/general/post-install/networking/
+jellyfin_hostname: "jellyfin"
+jellyfin_port_http: "8096"
+
+# docker
+jellyfin_container_name: "jellyfin"
+jellyfin_image_name: "linuxserver/jellyfin"
+# in an enterprise application, I'd pin a specific version for the BOM and control the updates.
+# But for personal use, keeping the application updated automatically is more valuable to me.
+jellyfin_image_version: "latest"
+
+# specs
+jellyfin_memory: "1g"

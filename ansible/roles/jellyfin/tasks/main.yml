@@ -1,0 +1,40 @@
+---
+- name: Start Jellyfin
+  when: jellyfin_enabled is true
+  block:
+    - name: Create Jellyfin config directory
+      ansible.builtin.file:
+        path: "{{ jellyfin_config_directory }}"
+        state: directory
+        # cspell:disable-next-line
+        mode: "0755" # rwxr-xr-x
+
+- name: Jellyfin Docker Container
+  when: jellyfin_enabled is true
+  community.docker.docker_container:
+    name: "{{ jellyfin_container_name }}"
+    image: "{{ jellyfin_image_name }}:{{ jellyfin_image_version }}"
+    pull: true
+    volumes:
+      - "{{ jellyfin_config_directory }}:/config:rw"
+      - "{{ jellyfin_movies_directory }}:/movies:{{ jellyfin_movies_permissions }}"
+      - "{{ jellyfin_music_directory }}:/music:{{ jellyfin_music_permissions }}"
+      - "{{ jellyfin_tv_directory }}:/tv:{{ jellyfin_tv_permissions }}"
+    ports:
+      - "{{ jellyfin_port_http }}:8096"
+    env:
+      TZ: "{{ server_config_timezone }}" # cross-references server-config role settings for consistency
+      # cspell:disable-next-line
+      PUID: "{{ jellyfin_user_id }}"
+      # cspell:disable-next-line
+      PGID: "{{ jellyfin_group_id }}"
+    restart_policy: unless-stopped
+    memory: "{{ jellyfin_memory }}"
+
+- name: Stop jellyfin
+  when: jellyfin_enabled is false
+  block:
+    - name: Stop jellyfin
+      community.docker.docker_container:
+        name: "{{ jellyfin_container_name }}"
+        state: absent

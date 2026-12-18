@@ -1,0 +1,51 @@
+---
+### Samba
+samba_shares_root: /mnt/storage
+
+# Where your movies are stored
+movies_root: "{{ samba_shares_root }}/movies"
+
+# Where your TV episodes are stored
+tv_root: "{{ samba_shares_root }}/tv"
+
+# Where music is stored
+music_root: "{{ samba_shares_root }}/music"
+
+# Where your books are stored
+books_root: "{{ samba_shares_root }}/books"
+
+# The description that'll appear in file explorer/finder/etc. when browsing the network
+samba_server_string: home-lab-smb
+
+# Enable apple extensions for compatibility with apple clients
+samba_apple_extensions: true
+
+samba_shares:
+  - name: movies
+    comment: "Movies"
+    guest_ok: false
+    public: true
+    writable: true
+    browseable: true
+    path: "{{ movies_root }}"
+  - name: tv
+    comment: "TV Shows"
+    guest_ok: false
+    public: true
+    writable: true
+    browseable: true
+    path: "{{ tv_root }}"
+  - name: music
+    comment: "Music"
+    guest_ok: false
+    public: true
+    writable: true
+    browseable: true
+    path: "{{ music_root }}"
+  - name: books
+    comment: "Books"
+    guest_ok: false
+    public: true
+    writable: true
+    browseable: true
+    path: "{{ books_root }}"
