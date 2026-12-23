@@ -3,7 +3,7 @@
 jellyfin_enabled: true
 
 # File directories (see samba config)
-jellyfin_config_directory: "{{ docker_home }}/jellyfin/config"
+jellyfin_config_directory: "{{ ansible_docker_home }}/jellyfin/config"
 jellyfin_movies_directory: "{{ movies_root }}"
 jellyfin_music_directory: "{{ music_root }}"
 jellyfin_tv_directory: "{{ tv_root }}"

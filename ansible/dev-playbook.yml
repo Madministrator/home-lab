@@ -5,8 +5,10 @@
     # Base setup
     - role: add_users
     - role: server_config
+      # cspell:disable-next-line
     - role: geerlingguy.docker
       become: true
+      # cspell:disable-next-line
     - role: vladgh.samba.server
       become: true
       vars:
@@ -29,4 +31,5 @@
             # LAN access not allowed, authentication required
             guest_ok: false
     # Applications
-    # - role: jellyfin
+    - role: ansible-docker
+    - role: jellyfin

@@ -3,6 +3,7 @@
   when: jellyfin_enabled is true
   block:
     - name: Create Jellyfin config directory
+      become: true
       ansible.builtin.file:
         path: "{{ jellyfin_config_directory }}"
         state: directory
@@ -10,6 +11,7 @@
         mode: "0755" # rwxr-xr-x
 
 - name: Jellyfin Docker Container
+  become: true
   when: jellyfin_enabled is true
   community.docker.docker_container:
     name: "{{ jellyfin_container_name }}"

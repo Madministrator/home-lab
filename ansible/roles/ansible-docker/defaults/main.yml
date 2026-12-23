@@ -1,0 +1,16 @@
+---
+# cspell:disable-next-line
+ansible_docker_user: ansible_docker
+
+# Where application data should be stored
+ansible_docker_home: /mnt/storage/docker
+
+# Where Docker stores images
+ansible_docker_image_directory: "/var/lib/docker"
+
+# Docker storage driver, see https://docs.docker.com/storage/storagedriver/select-storage-driver/#supported-backing-filesystems
+ansible_docker_storage_driver: overlay2 # chosen for ext4 - the file system Ubuntu uses
+
+ansible_docker_daemon_json:
+  data-root: "{{ ansible_docker_image_directory }}"
+  storage-driver: "{{ ansible_docker_storage_driver }}"

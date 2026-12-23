@@ -1,0 +1,31 @@
+---
+# For ansible to control docker easily, this role adds the
+# python docker SDK independently of docker itself (which
+# is handled by the docker role)
+- name: Install Docker SDK for python
+  become: true
+  ansible.builtin.apt:
+    name: python3-docker
+    state: present
+
+- name: Create Docker home directory
+  become: true
+  ansible.builtin.file:
+    path: "{{ ansible_docker_home }}"
+    mode: "0755"
+    state: directory
+
+- name: Add user account to Docker group
+  become: true
+  ansible.builtin.user:
+    name: "{{ ansible_docker_user }}"
+    groups: docker
+    append: true
+
+- name: Generate Docker daemon.json
+  become: true
+  ansible.builtin.copy:
+    dest: /etc/docker/daemon.json
+    mode: "0644"
+    content: "{{ ansible_docker_daemon_json | to_nice_json }}"
+  notify: Restart Docker
