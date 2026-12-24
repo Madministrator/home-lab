@@ -24,6 +24,8 @@ samba_shares:
   - name: movies
     comment: "Movies"
     guest_ok: false
+    group: samba-users
+    write_list: +samba-users
     public: true
     writable: true
     browseable: true
@@ -31,6 +33,8 @@ samba_shares:
   - name: tv
     comment: "TV Shows"
     guest_ok: false
+    group: samba-users
+    write_list: +samba-users
     public: true
     writable: true
     browseable: true
@@ -38,6 +42,8 @@ samba_shares:
   - name: music
     comment: "Music"
     guest_ok: false
+    group: samba-users
+    write_list: +samba-users
     public: true
     writable: true
     browseable: true
@@ -45,6 +51,8 @@ samba_shares:
   - name: books
     comment: "Books"
     guest_ok: false
+    group: samba-users
+    write_list: +samba-users
     public: true
     writable: true
     browseable: true
